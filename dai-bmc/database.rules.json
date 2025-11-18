@@ -1,0 +1,58 @@
+{
+  "rules": {
+    "workspaces": {
+      "$workspaceId": {
+        ".read": "auth != null && (
+          auth.token.email == 'swaroop@democritus-ai.com' ||
+          auth.token.email == 'ninad@democritus-ai.com' ||
+          auth.token.email == 'siddharth@democritus-ai.com'
+        )",
+        ".write": "auth != null && (
+          auth.token.email == 'swaroop@democritus-ai.com' ||
+          auth.token.email == 'ninad@democritus-ai.com' ||
+          auth.token.email == 'siddharth@democritus-ai.com'
+        )",
+        ".validate": "newData.hasChildren(['params', 'customerEngagements', 'businessPlanData', 'currency', 'conversionRate', 'lastModified'])",
+        "params": {
+          ".validate": "newData.hasChildren(['annualInfraCost', 'annualTravelBudget', 'annualProductDesignCost', 'annualLegalCost', 'annualAdminCost', 'detailedSalaries', 'projectionMonths'])",
+          "annualInfraCost": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "annualTravelBudget": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "annualProductDesignCost": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "annualLegalCost": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "annualAdminCost": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "projectionMonths": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 120"
+          },
+          "detailedSalaries": {
+            ".validate": "newData.hasChildren()"
+          }
+        },
+        "customerEngagements": {
+          ".validate": "newData.hasChildren()"
+        },
+        "businessPlanData": {
+          ".validate": "newData.hasChildren(['status', 'focus', 'coreInnovation', 'sections'])"
+        },
+        "currency": {
+          ".validate": "newData.isString() && (newData.val() === 'USD' || newData.val() === 'INR')"
+        },
+        "conversionRate": {
+          ".validate": "newData.isNumber() && newData.val() > 0"
+        },
+        "lastModified": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    }
+  }
+}

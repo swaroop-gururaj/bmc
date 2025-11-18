@@ -1,0 +1,393 @@
+{
+  "params": {
+    "annualInfraCost": 112360,
+    "annualTravelBudget": 112360,
+    "annualProductDesignCost": 56180,
+    "annualLegalCost": 28090,
+    "annualAdminCost": 22472,
+    "detailedSalaries": [
+      {
+        "id": "uuid-salary-1",
+        "role": "AI Lead",
+        "salary": 67416,
+        "type": "engineer",
+        "hasStarted": true
+      },
+      {
+        "id": "uuid-salary-2",
+        "role": "Infra Lead",
+        "salary": 67416,
+        "type": "engineer",
+        "hasStarted": true
+      },
+      {
+        "id": "uuid-salary-3",
+        "role": "Sr Full Stack",
+        "salary": 50562,
+        "type": "engineer",
+        "hasStarted": true
+      },
+      {
+        "id": "uuid-salary-4",
+        "role": "Sr Full Stack",
+        "salary": 50562,
+        "type": "engineer",
+        "hasStarted": true
+      },
+      {
+        "id": "uuid-salary-5",
+        "role": "CEO",
+        "salary": 89888,
+        "type": "overhead",
+        "hasStarted": true
+      },
+      {
+        "id": "uuid-salary-6",
+        "role": "CTO",
+        "salary": 89888,
+        "type": "overhead",
+        "hasStarted": true
+      },
+      {
+        "id": "uuid-salary-7",
+        "role": "CCO",
+        "salary": 89888,
+        "type": "overhead",
+        "hasStarted": true
+      },
+      {
+        "id": "80c6bcce-35a6-4684-b4b0-6d39a946c405",
+        "role": "Full Stack",
+        "salary": 28090,
+        "type": "engineer",
+        "hasStarted": false,
+        "startDate": {
+          "month": 6,
+          "year": 2026
+        }
+      },
+      {
+        "id": "c8054c90-de89-4644-a0b2-2d1892c668b7",
+        "role": "Full Stack",
+        "salary": 28090,
+        "type": "engineer",
+        "hasStarted": false,
+        "startDate": {
+          "month": 1,
+          "year": 2027
+        }
+      },
+      {
+        "id": "353e24be-080c-469a-b483-6cdfe7434e68",
+        "role": "Full Stack",
+        "salary": 28090,
+        "type": "engineer",
+        "hasStarted": false,
+        "startDate": {
+          "month": 1,
+          "year": 2027
+        }
+      },
+      {
+        "id": "5b877410-07f5-447f-bdbe-ca12514a71dc",
+        "role": "AI Dev",
+        "salary": 44944,
+        "type": "engineer",
+        "hasStarted": false,
+        "startDate": {
+          "month": 6,
+          "year": 2026
+        }
+      },
+      {
+        "id": "702cec14-ef70-45a0-9e94-7efd69dd4d63",
+        "role": "AI Dev",
+        "salary": 28090,
+        "type": "engineer",
+        "hasStarted": false,
+        "startDate": {
+          "month": 1,
+          "year": 2027
+        }
+      },
+      {
+        "id": "2e41d81c-4747-431e-b5d8-d6571f3bbc5f",
+        "role": "Full Stack",
+        "salary": 28090,
+        "type": "engineer",
+        "hasStarted": false,
+        "startDate": {
+          "month": 1,
+          "year": 2027
+        }
+      },
+      {
+        "id": "8dd7faa6-0c3a-4dff-8292-61270e318e19",
+        "role": "Ops Manager",
+        "salary": 44944,
+        "type": "engineer",
+        "hasStarted": false,
+        "startDate": {
+          "month": 9,
+          "year": 2026
+        }
+      },
+      {
+        "id": "3b360dd3-0806-44a9-9223-f1b016bbe035",
+        "role": "Customer Support",
+        "salary": 16854,
+        "type": "engineer",
+        "hasStarted": false,
+        "startDate": {
+          "month": 9,
+          "year": 2026
+        }
+      },
+      {
+        "id": "a1641f52-e64a-44c1-b323-a5cecadf3051",
+        "role": "Customer Support",
+        "salary": 16854,
+        "type": "engineer",
+        "hasStarted": false,
+        "startDate": {
+          "month": 1,
+          "year": 2027
+        }
+      },
+      {
+        "id": "854a5f28-bcd1-4a49-8c16-a2dff76a70e1",
+        "role": "EA",
+        "salary": 22472,
+        "type": "engineer",
+        "hasStarted": false,
+        "startDate": {
+          "month": 9,
+          "year": 2026
+        }
+      }
+    ],
+    "projectionMonths": 36
+  },
+  "customerEngagements": [
+    {
+      "customerName": "L&T PT&D",
+      "industry": "EPC",
+      "category": "Qualified",
+      "engagementDate": {
+        "month": 1,
+        "year": 2026
+      },
+      "pocDate": {
+        "month": 4,
+        "year": 2026
+      },
+      "pocRevenue": 50000,
+      "appsDeployed": 2,
+      "subscriptionStartDate": {
+        "month": 9,
+        "year": 2026
+      },
+      "platformSubscription": 100000,
+      "appSubscription": 50000,
+      "id": "4008c50f-1898-4af7-a3c2-ee9d8636e0c9"
+    },
+    {
+      "customerName": "Lighthouse Customer 2",
+      "industry": "EPC",
+      "category": "Target",
+      "engagementDate": {
+        "month": 4,
+        "year": 2026
+      },
+      "pocDate": {
+        "month": 7,
+        "year": 2026
+      },
+      "pocRevenue": 50000,
+      "appsDeployed": 2,
+      "subscriptionStartDate": {
+        "month": 12,
+        "year": 2026
+      },
+      "platformSubscription": 200000,
+      "appSubscription": 100000,
+      "id": "eec7e10f-dfd8-496c-b3e7-4bf4100b39dc"
+    },
+    {
+      "customerName": "Lighthouse Customer 3",
+      "industry": "O&G",
+      "category": "Target",
+      "engagementDate": {
+        "month": 6,
+        "year": 2026
+      },
+      "pocDate": {
+        "month": 9,
+        "year": 2026
+      },
+      "pocRevenue": 50000,
+      "appsDeployed": 2,
+      "subscriptionStartDate": {
+        "month": 4,
+        "year": 2027
+      },
+      "platformSubscription": 250000,
+      "appSubscription": 100000,
+      "id": "e09edb10-1484-43fe-8488-10af0d1465d1"
+    },
+    {
+      "customerName": "L&T - Expansion 1",
+      "industry": "EPC",
+      "category": "Target",
+      "engagementDate": {
+        "month": 9,
+        "year": 2026
+      },
+      "pocDate": {
+        "month": 1,
+        "year": 2027
+      },
+      "pocRevenue": 50000,
+      "appsDeployed": 2,
+      "subscriptionStartDate": {
+        "month": 6,
+        "year": 2027
+      },
+      "platformSubscription": 100000,
+      "appSubscription": 50000,
+      "id": "f9eb0057-8dea-4e3b-b678-4a15c9aa51b0"
+    },
+    {
+      "customerName": "L&T - Expansion 2",
+      "industry": "EPC",
+      "category": "Target",
+      "engagementDate": {
+        "month": 1,
+        "year": 2027
+      },
+      "pocDate": {
+        "month": 4,
+        "year": 2027
+      },
+      "pocRevenue": 100000,
+      "appsDeployed": 2,
+      "subscriptionStartDate": {
+        "month": 9,
+        "year": 2027
+      },
+      "platformSubscription": 150000,
+      "appSubscription": 100000,
+      "id": "87f8c6eb-458b-40a8-85d2-43527c25b1ce"
+    },
+    {
+      "customerName": "Partner Resell 1",
+      "industry": "EPC",
+      "category": "Target",
+      "engagementDate": {
+        "month": 1,
+        "year": 2027
+      },
+      "pocDate": {
+        "month": 4,
+        "year": 2027
+      },
+      "pocRevenue": 50000,
+      "appsDeployed": 2,
+      "subscriptionStartDate": {
+        "month": 9,
+        "year": 2027
+      },
+      "platformSubscription": 200000,
+      "appSubscription": 100000,
+      "id": "e3f9caf5-7c51-4e08-a7ee-5a630c55ef50"
+    },
+    {
+      "customerName": "Partner Resell 2",
+      "industry": "O&G",
+      "category": "Target",
+      "engagementDate": {
+        "month": 1,
+        "year": 2027
+      },
+      "pocDate": {
+        "month": 6,
+        "year": 2027
+      },
+      "pocRevenue": 50000,
+      "appsDeployed": 2,
+      "subscriptionStartDate": {
+        "month": 12,
+        "year": 2027
+      },
+      "platformSubscription": 250000,
+      "appSubscription": 200000,
+      "id": "c5fdf991-3b46-48c0-98b7-fc8eb9ae4463"
+    },
+    {
+      "customerName": "Combined 2018 Revenue (5 customers)",
+      "industry": "Multiple",
+      "category": "Target",
+      "engagementDate": {
+        "month": 6,
+        "year": 2027
+      },
+      "pocDate": {
+        "month": 12,
+        "year": 2027
+      },
+      "pocRevenue": 1000000,
+      "appsDeployed": 10,
+      "subscriptionStartDate": {
+        "month": 4,
+        "year": 2028
+      },
+      "platformSubscription": 2500000,
+      "appSubscription": 5000000,
+      "id": "dc58878a-584a-41d1-b7c9-a93fba232332"
+    }
+  ],
+  "businessPlanData": {
+    "status": "Exiting Stealth Mode",
+    "focus": "Mid-Market EPC (Engineering, Procurement, Construction)",
+    "coreInnovation": "AI-Driven Data Virtualization & Agentic Intelligence",
+    "sections": [
+      {
+        "id": "summary",
+        "title": "1. Executive Summary",
+        "content": "We are building an AI-native data platform for industrial customers, specifically tuned for the mid-market EPC sector in its first iteration.\n\nWhile these firms manage 100+ concurrent projects, they are drowning in data silos and margin erosion, yet lack the massive internal IT armies required to run traditional, effort-heavy data platforms.\n\n> We provide a sovereign, low-compute AI Platform that virtualizes their data landscape—delivering the \"Single Source of Truth\" they lack so they can unlock intelligence and insights from their data silos, doing it all in weeks instead of the months and years that legacy incumbents need to implement."
+      },
+      {
+        "id": "customers",
+        "title": "2. Customer Segments (The \"Who\")",
+        "content": "### Beachhead Market: Mid-Market EPC Firms.\n*   **Characteristics:** High project volume (100+ concurrent projects), low IT maturity, thin gross margins.\n*   **Constraint:** Lack the internal resources (\"IT Armies\") required to maintain heavy legacy platforms.\n\n### Key Personas\n*   **The Economic Buyer (VP of Project Controls / CIO):** Motivated strictly by EBITDA protection, Governance, low Total Cost of Ownership (TCO), and avoiding vendor lock-in.\n*   **The Daily User (Project Managers & Engineers):** Need immediate answers from siloed sources and actionable intelligence.\n*   **The Implementer (IT Admins):** Require security, low-friction deployment, and low ongoing maintenance effort (ease of maintenance)."
+      },
+      {
+        "id": "value",
+        "title": "3. Value Propositions (The \"Why\")",
+        "content": "We are not just another dashboard; we are an **Intelligence Layer** that delivers:\n*   **Unified Project Intelligence (The Architecture):** We leverage AI-driven data virtualization to create a dynamic Knowledge Graph of your entire portfolio without moving a single byte of data—eliminating costly warehousing projects.\n*   **Unlocking Historic Value (The Asset):** We transform dormant historic data into predictive intelligence, enabling the mining of lessons from past schedules, logs, and documents to proactively identify risks in future execution.\n*   **Accelerated Time-to-Value:** Weeks vs. Months/Years (compared to legacy incumbents) via a smart and sustainable Agentic AI platform.\n*   **Sovereign & Efficient:** 100% Data Sovereignty (runs locally/VPC) + Low Compute costs.\n*   **EBITDA Protection:** Proactive risk management for thin-margin projects."
+      },
+      {
+        "id": "assets",
+        "title": "4. Strategic Assets (The \"Moat\")",
+        "content": "Our unfair advantage lies in the combination of deep domain expertise and novel architecture.\n\n### The Team: Over 100 Years of Combined Industrial Intelligence\n*   **Executive Leadership (60+ Years):** A veteran management team (CEO, CTO, CCO) with deep roots in engineering, program management, and industrial sales.\n*   **Engineering Core (45+ Years):** A specialized technical unit—not generalists, but experts in Industrial Software & AI.\n\n### Technology & Design\n*   **Industry-Tuned Agentic Models:** AI agents pre-trained on EPC ontologies.\n*   **Data Virtualization:** A paradigm shift that queries data where it lives, rather than moving it to a central warehouse.\n*   **The UX Moat:** Our NL-to-SQL Interface allows non-technical users to query complex databases using natural language, driving adoption where others fail."
+      },
+      {
+        "id": "g2m",
+        "title": "5. Go-to-Market Strategy",
+        "content": "### Sales Motion\n*   **Phase 1 (Trust-Based):** Founder and CCO-led sales leveraging their combined deep personal networks to secure high-touch \"Lighthouse\" customers.\n*   **Phase 2 (Scale):** Activating a network of System Integrators (SIs) to resell and implement our platform, giving us leverage without bloating our headcount.\n\n### Deployment & Retention\n*   **White-Glove Deployment:** We begin with a consultative deployment to ensure success in complex environments.\n*   **Maximizing Lifetime Value (LTV):** We drive LTV through a \"Platform + Apps\" expansion model. The core platform's NL-to-Data and NL-to-Viz capabilities ensure sticky, daily usage (retention)."
+      },
+      {
+        "id": "partners",
+        "title": "6. Strategic Partnerships & Ecosystem",
+        "content": "Our leverage comes from a curated ecosystem that amplifies our reach and credibility.\n*   **System Integrator (SI) Network:** We prioritize \"Partner Enablement\" over building a massive direct sales force.\n*   **Tech Accelerators:** Leveraging startup programs (Google, NVIDIA) for branding validation and compute credits.\n*   **Strategic Independence (No Data Vendor Lock-in):** We deliberately avoid formal partnerships with specific data vendors (like Oracle or SAP)."
+      },
+      {
+        "id": "financials",
+        "title": "7. Financial Mechanics",
+        "content": "### Revenue Model\n*   **Implementation Fees (One-Time):** Charges for \"White-glove\" deployment.\n*   **Platform Subscription (ARR):** Recurring revenue for the core virtualization engine.\n*   **App Marketplace:** Upsell opportunities for specific agentic apps (e.g., Schedule Risk Predictor, Safety Compliance Agent).\n\n### Cost Structure\n*   **R&D (Primary Burn):** High investment in Senior Talent to maintain our technical moat.\n*   **Sales & Evangelism (CAC):** Significant investment in travel, conferences, demos, and face-to-face meetings.\n*   **Infrastructure:** Internal compute costs for model training and development."
+      }
+    ]
+  },
+  "currency": "USD",
+  "conversionRate": 89
+}
