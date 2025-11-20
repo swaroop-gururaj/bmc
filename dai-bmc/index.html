@@ -8,6 +8,103 @@
     <title>Startup Burn & Revenue Modeler</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+      .print-surface {
+        position: relative;
+      }
+
+      @media print {
+        @page {
+          size: landscape;
+        }
+
+        :root {
+          color-scheme: dark;
+        }
+
+        body {
+          background-color: #020617 !important;
+          color: #e2e8f0 !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        .print-break-before {
+          break-before: page;
+          page-break-before: always;
+        }
+
+        .print-hide {
+          display: none !important;
+        }
+
+        .print-surface {
+          background-color: #0f172a !important;
+          color: #e2e8f0 !important;
+          border-color: #1e293b !important;
+        }
+
+        .sticky,
+        header {
+          position: static !important;
+          top: auto !important;
+          box-shadow: none !important;
+        }
+
+        .print-hide,
+        .sticky.top-\\[64px\\] {
+          display: none !important;
+        }
+
+        .print\\:block {
+          display: block !important;
+        }
+
+        /* Hide elements with hidden class, but show if they also have print:block */
+        .hidden:not(.print\\:block) {
+          display: none !important;
+        }
+
+        .print\\:flex {
+          display: flex !important;
+        }
+
+        .print-no-split {
+          display: block !important;
+        }
+
+        .print-no-split > .flex {
+          display: block !important;
+        }
+
+        .print-hide-controls {
+          display: none !important;
+        }
+
+        .print-show-dashboard {
+          display: block !important;
+        }
+
+        .print-show-dashboard > * {
+          display: block !important;
+        }
+
+        .dark\:bg-slate-800,
+        .bg-white,
+        .bg-slate-50,
+        .bg-slate-100,
+        .bg-slate-200 {
+          background-color: #0f172a !important;
+        }
+
+        .text-slate-900,
+        .text-slate-800,
+        .text-slate-700,
+        .text-slate-600 {
+          color: #f8fafc !important;
+        }
+      }
+    </style>
   <script type="importmap">
 {
   "imports": {
@@ -16,7 +113,7 @@
 }
 </script>
 </head>
-  <body class="bg-slate-50 dark:bg-slate-900">
+  <body class="bg-slate-50 dark:bg-slate-900 print-surface">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

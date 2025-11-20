@@ -19,7 +19,7 @@ interface DashboardProps {
 
 const Dashboard: React.FC<DashboardProps> = ({ projectionData, kpiData, formatCurrency, onKpiClick, startYear }) => {
     return (
-        <div className="space-y-8">
+        <div className="space-y-8 print:block">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6">
                 {/* Row 1: Sales Funnel & Deal Value */}
                 <KpiCard

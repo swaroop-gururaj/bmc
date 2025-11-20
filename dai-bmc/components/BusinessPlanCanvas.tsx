@@ -8,12 +8,152 @@ declare global {
     }
 }
 
+type SelectionRange = { start: number; end: number };
+
+const expandSelectionToFullLines = (value: string, selection: SelectionRange): SelectionRange => {
+    if (value.length === 0) return { start: 0, end: 0 };
+    let start = Math.max(0, selection.start);
+    let end = Math.max(0, selection.end);
+    if (start > end) {
+        [start, end] = [end, start];
+    }
+    const lineStart = value.lastIndexOf('\n', start - 1);
+    const lineEnd = value.indexOf('\n', end);
+    return {
+        start: lineStart === -1 ? 0 : lineStart + 1,
+        end: lineEnd === -1 ? value.length : lineEnd,
+    };
+};
+
+const wrapSelectionWith = (value: string, selection: SelectionRange, wrapper: string) => {
+    const { start, end } = selection;
+    if (start === end) {
+        const insertion = `${wrapper}${wrapper}`;
+        const nextValue = `${value.slice(0, start)}${insertion}${value.slice(end)}`;
+        const cursor = start + wrapper.length;
+        return {
+            value: nextValue,
+            selectionStart: cursor,
+            selectionEnd: cursor,
+        };
+    }
+    const selected = value.slice(start, end);
+    const nextValue = `${value.slice(0, start)}${wrapper}${selected}${wrapper}${value.slice(end)}`;
+    return {
+        value: nextValue,
+        selectionStart: start + wrapper.length,
+        selectionEnd: end + wrapper.length,
+    };
+};
+
+const addPrefixToSelection = (
+    value: string,
+    selection: SelectionRange,
+    prefixFn: (index: number) => string
+) => {
+    if (value.length === 0) {
+        const prefix = prefixFn(0);
+        return { value: prefix, selectionStart: prefix.length, selectionEnd: prefix.length };
+    }
+    const range = expandSelectionToFullLines(value, selection);
+    const block = value.slice(range.start, range.end);
+    const lines = block.split('\n');
+    const updated = lines
+        .map((line, idx) => {
+            const trimmed = line.trimStart();
+            return `${prefixFn(idx)}${trimmed}`;
+        })
+        .join('\n');
+    const nextValue = `${value.slice(0, range.start)}${updated}${value.slice(range.end)}`;
+    const delta = updated.length - block.length;
+    return {
+        value: nextValue,
+        selectionStart: range.start,
+        selectionEnd: range.end + delta,
+    };
+};
+
+const applyHeadingPrefix = (value: string, selection: SelectionRange, prefix: string) => {
+    if (value.length === 0) {
+        return {
+            value: `${prefix}`,
+            selectionStart: prefix.length,
+            selectionEnd: prefix.length,
+        };
+    }
+    const lineRange = expandSelectionToFullLines(value, { start: selection.start, end: selection.start });
+    const lineText = value.slice(lineRange.start, lineRange.end);
+    const normalized = lineText.replace(/^#{1,6}\s*/, '').trimStart();
+    const updatedLine = `${prefix}${normalized}`;
+    const nextValue = `${value.slice(0, lineRange.start)}${updatedLine}${value.slice(lineRange.end)}`;
+    const delta = updatedLine.length - (lineRange.end - lineRange.start);
+    return {
+        value: nextValue,
+        selectionStart: lineRange.start,
+        selectionEnd: lineRange.start + updatedLine.length,
+    };
+};
+
+interface FormattingAction {
+    key: string;
+    label: string;
+    icon: React.ReactNode;
+    apply: (value: string, selection: SelectionRange) => { value: string; selectionStart: number; selectionEnd: number };
+}
+
+const formattingActions: FormattingAction[] = [
+    {
+        key: 'bold',
+        label: 'Bold',
+        icon: <span className="font-semibold">B</span>,
+        apply: (value, selection) => wrapSelectionWith(value, selection, '**'),
+    },
+    {
+        key: 'italic',
+        label: 'Italic',
+        icon: <span className="italic">I</span>,
+        apply: (value, selection) => wrapSelectionWith(value, selection, '_'),
+    },
+    {
+        key: 'quote',
+        label: 'Quote',
+        icon: <span className="text-sm">“”</span>,
+        apply: (value, selection) => addPrefixToSelection(value, selection, () => '> '),
+    },
+    {
+        key: 'bullet',
+        label: 'Bulleted list',
+        icon: <span className="text-lg leading-none">•</span>,
+        apply: (value, selection) => addPrefixToSelection(value, selection, () => '- '),
+    },
+    {
+        key: 'numbered',
+        label: 'Numbered list',
+        icon: <span className="text-sm">1.</span>,
+        apply: (value, selection) => addPrefixToSelection(value, selection, (idx) => `${idx + 1}. `),
+    },
+    {
+        key: 'heading',
+        label: 'Heading',
+        icon: <span className="text-sm font-semibold">H2</span>,
+        apply: (value, selection) => applyHeadingPrefix(value, selection, '## '),
+    },
+    {
+        key: 'code',
+        label: 'Inline code',
+        icon: <span className="text-xs font-mono">{'<>'}</span>,
+        apply: (value, selection) => wrapSelectionWith(value, selection, '`'),
+    },
+];
+
 interface BusinessPlanCanvasProps {
     data: BusinessPlanState;
     onDataChange: (field: keyof Omit<BusinessPlanState, 'sections'>, value: string) => void;
     onSectionChange: (sectionId: string, content: string) => void;
     editingSectionId: string | null;
     setEditingSectionId: (id: string | null) => void;
+    isEditMode: boolean;
+    onEnterEditMode?: () => void;
 }
 
 const AutoGrowTextarea: React.FC<{
@@ -24,10 +164,12 @@ const AutoGrowTextarea: React.FC<{
 }> = ({ value, onChange, onBlur, ...props }) => {
     const textAreaRef = React.useRef<HTMLTextAreaElement>(null);
     const [localValue, setLocalValue] = React.useState(value);
+    const selectionRef = React.useRef<SelectionRange>({ start: value.length, end: value.length });
 
     // Update local value when prop changes (from Firebase sync)
     React.useEffect(() => {
         setLocalValue(value);
+        selectionRef.current = { start: value.length, end: value.length };
     }, [value]);
 
     React.useLayoutEffect(() => {
@@ -57,20 +199,63 @@ const AutoGrowTextarea: React.FC<{
         onBlur();
     };
 
+    const syncSelectionFromDom = () => {
+        if (!textAreaRef.current) return;
+        selectionRef.current = {
+            start: textAreaRef.current.selectionStart,
+            end: textAreaRef.current.selectionEnd,
+        };
+    };
+
+    const handleFormatting = (action: FormattingAction) => {
+        const result = action.apply(localValue, selectionRef.current);
+        setLocalValue(result.value);
+        requestAnimationFrame(() => {
+            if (!textAreaRef.current) return;
+            textAreaRef.current.focus();
+            textAreaRef.current.selectionStart = result.selectionStart;
+            textAreaRef.current.selectionEnd = result.selectionEnd;
+            selectionRef.current = {
+                start: result.selectionStart,
+                end: result.selectionEnd,
+            };
+        });
+    };
+
     return (
-        <textarea
-            ref={textAreaRef}
-            value={localValue}
-            onChange={(e) => setLocalValue(e.target.value)}
-            onBlur={handleBlur}
-            className="w-full p-3 bg-slate-100 dark:bg-slate-700/50 rounded-md resize-none overflow-y-hidden text-slate-700 dark:text-slate-300 leading-relaxed focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-height duration-100"
-            rows={1}
-            {...props}
-        />
+        <div className="rounded-xl border border-slate-700 bg-slate-900/40 shadow-inner">
+            <div className="flex flex-wrap gap-2 border-b border-slate-700/60 px-3 py-2">
+                {formattingActions.map((action) => (
+                    <button
+                        key={action.key}
+                        type="button"
+                        className="rounded-md border border-slate-600/70 px-2 py-1 text-xs font-semibold uppercase tracking-wide text-slate-200 hover:bg-slate-800 transition"
+                        title={action.label}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => handleFormatting(action)}
+                    >
+                        {action.icon}
+                    </button>
+                ))}
+            </div>
+            <textarea
+                ref={textAreaRef}
+                value={localValue}
+                onChange={(e) => setLocalValue(e.target.value)}
+                onBlur={handleBlur}
+                onSelect={syncSelectionFromDom}
+                onClick={syncSelectionFromDom}
+                onKeyUp={syncSelectionFromDom}
+                onMouseUp={syncSelectionFromDom}
+                className="w-full p-4 bg-slate-900/20 dark:bg-slate-900/50 rounded-b-xl resize-none overflow-y-hidden text-slate-100 leading-relaxed focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-height duration-100 placeholder-slate-500"
+                rows={1}
+                {...props}
+            />
+        </div>
     );
 };
 
-const EditableField: React.FC<{label: string, value: string, onChange: (value: string) => void}> = ({label, value, onChange}) => {
+const EditableField: React.FC<{label: string, value: string, onChange: (value: string) => void, disabled: boolean, onEnterEditMode?: () => void}> = ({label, value, onChange, disabled, onEnterEditMode}) => {
     const [localValue, setLocalValue] = React.useState(value);
 
     // Update local value when prop changes (from Firebase sync)
@@ -78,7 +263,14 @@ const EditableField: React.FC<{label: string, value: string, onChange: (value: s
         setLocalValue(value);
     }, [value]);
 
+    const handleFocus = () => {
+        if (!disabled && onEnterEditMode) {
+            onEnterEditMode();
+        }
+    };
+
     const handleBlur = () => {
+        if (disabled) return;
         if (localValue !== value) {
             onChange(localValue);
         }
@@ -91,16 +283,22 @@ const EditableField: React.FC<{label: string, value: string, onChange: (value: s
                 id={label}
                 type="text" 
                 value={localValue} 
-                onChange={(e) => setLocalValue(e.target.value)}
+                onChange={(e) => {
+                    if (disabled) return;
+                    setLocalValue(e.target.value);
+                }}
+                onFocus={handleFocus}
                 onBlur={handleBlur}
-                className="w-full bg-transparent focus:outline-none p-1 -ml-1 rounded-md text-slate-700 dark:text-slate-300 focus:bg-slate-200 dark:focus:bg-slate-700"
+                readOnly={disabled}
+                aria-disabled={disabled}
+                className={`w-full bg-transparent focus:outline-none p-1 -ml-1 rounded-md text-slate-700 dark:text-slate-300 ${disabled ? 'cursor-default' : 'focus:bg-slate-200 dark:focus:bg-slate-700 cursor-text'}`}
             />
         </div>
     );
 };
 
 
-const BusinessPlanCanvas: React.FC<BusinessPlanCanvasProps> = ({ data, onDataChange, onSectionChange, editingSectionId, setEditingSectionId }) => {
+const BusinessPlanCanvas: React.FC<BusinessPlanCanvasProps> = ({ data, onDataChange, onSectionChange, editingSectionId, setEditingSectionId, isEditMode, onEnterEditMode }) => {
   // Configure marked once on mount
   React.useEffect(() => {
     if (window.marked && typeof window.marked.setOptions === 'function') {
@@ -110,6 +308,12 @@ const BusinessPlanCanvas: React.FC<BusinessPlanCanvasProps> = ({ data, onDataCha
       });
     }
   }, []);
+
+  React.useEffect(() => {
+    if (!isEditMode && editingSectionId) {
+        setEditingSectionId(null);
+    }
+  }, [isEditMode, editingSectionId, setEditingSectionId]);
 
   const parseMarkdown = (text: string) => {
     if (!text) return { __html: '' };
@@ -190,16 +394,16 @@ const BusinessPlanCanvas: React.FC<BusinessPlanCanvasProps> = ({ data, onDataCha
   return (
     <div className="max-w-screen-xl mx-auto bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-xl shadow-lg">
         <div className="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-lg mb-8 border-l-4 border-indigo-500 space-y-4">
-            <EditableField label="Status" value={data.status} onChange={(value) => onDataChange('status', value)} />
-            <EditableField label="Focus" value={data.focus} onChange={(value) => onDataChange('focus', value)} />
-            <EditableField label="Core Innovation" value={data.coreInnovation} onChange={(value) => onDataChange('coreInnovation', value)} />
+            <EditableField label="Status" value={data.status} onChange={(value) => onDataChange('status', value)} disabled={false} onEnterEditMode={!isEditMode ? onEnterEditMode : undefined} />
+            <EditableField label="Focus" value={data.focus} onChange={(value) => onDataChange('focus', value)} disabled={false} onEnterEditMode={!isEditMode ? onEnterEditMode : undefined} />
+            <EditableField label="Core Innovation" value={data.coreInnovation} onChange={(value) => onDataChange('coreInnovation', value)} disabled={false} onEnterEditMode={!isEditMode ? onEnterEditMode : undefined} />
         </div>
 
       {data.sections.map(section => (
         <section key={section.id} className="mb-8" aria-labelledby={`section-title-${section.id}`}>
             <h2 id={`section-title-${section.id}`} className="text-2xl font-bold text-slate-900 dark:text-white border-b-2 border-indigo-500 pb-2 mb-4">{section.title}</h2>
             
-            {editingSectionId === section.id ? (
+            {isEditMode && editingSectionId === section.id ? (
                  <AutoGrowTextarea
                     value={section.content}
                     onChange={(value) => onSectionChange(section.id, value)}
@@ -208,8 +412,13 @@ const BusinessPlanCanvas: React.FC<BusinessPlanCanvasProps> = ({ data, onDataCha
                 />
             ) : (
                 <div
-                    onClick={() => setEditingSectionId(section.id)}
-                    className="prose prose-slate dark:prose-invert max-w-none p-3 rounded-md cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50"
+                    onClick={() => {
+                        if (!isEditMode && onEnterEditMode) {
+                            onEnterEditMode();
+                        }
+                        setEditingSectionId(section.id);
+                    }}
+                    className={`prose prose-slate dark:prose-invert max-w-none p-3 rounded-md cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50`}
                     dangerouslySetInnerHTML={parseMarkdown(section.content)}
                 />
             )}

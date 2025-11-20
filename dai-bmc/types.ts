@@ -85,3 +85,36 @@ export interface BusinessPlanState {
   coreInnovation: string;
   sections: EditableSection[];
 }
+
+export interface WorkspaceModelData {
+  params: FinancialParams;
+  customerEngagements: CustomerEngagement[];
+  businessPlanData: BusinessPlanState;
+  currency: 'USD' | 'INR';
+  conversionRate: number;
+}
+
+export type ScenarioVisibility = 'private' | 'custom' | 'all';
+
+export interface ScenarioShareSettings {
+  visibility: ScenarioVisibility;
+  sharedWith: string[];
+}
+
+export interface ScenarioRecord {
+  id: string;
+  title: string;
+  description: string;
+  savedByEmail: string;
+  savedByName?: string | null;
+  savedAt: number;
+  updatedAt: number;
+  data: WorkspaceModelData;
+  shareSettings: ScenarioShareSettings;
+}
+
+export interface ScenarioFavoriteEntry {
+  scenarioId: string;
+  alias: string;
+  createdAt: number;
+}

@@ -1,13 +1,11 @@
 
 import * as React from 'react';
 import { AppLogo } from '../config';
-import { Bars3Icon, ArrowUpTrayIcon, ArrowDownTrayIcon } from './icons';
+import { Bars3Icon } from './icons';
 
 interface HeaderProps {
     isMenuOpen: boolean;
     setMenuOpen: (isOpen: boolean) => void;
-    onImportModelClick: () => void;
-    onExportModelClick: () => void;
     onResetToFactoryClick: () => void;
     workspaceId?: string;
     isConnected?: boolean;
@@ -15,20 +13,24 @@ interface HeaderProps {
     onNewWorkspace?: () => void;
     userEmail?: string | null;
     onSignOut?: () => void;
+    onOpenScenarioPlanning?: () => void;
+    onLoadJsonModelClick?: () => void;
+    onExportPdfClick?: () => void;
 }
 
 const Header: React.FC<HeaderProps> = ({ 
   isMenuOpen, 
   setMenuOpen, 
-  onImportModelClick, 
-  onExportModelClick, 
   onResetToFactoryClick,
   workspaceId,
   isConnected,
   onShareWorkspace,
   onNewWorkspace,
   userEmail,
-  onSignOut
+  onSignOut,
+  onOpenScenarioPlanning,
+  onLoadJsonModelClick,
+  onExportPdfClick,
 }) => {
   const menuRef = React.useRef<HTMLDivElement>(null);
 
@@ -79,6 +81,53 @@ const Header: React.FC<HeaderProps> = ({
                                 </div>
                             </div>
                         )}
+                        {onOpenScenarioPlanning && (
+                          <div className="p-1">
+                               <p className="px-3 py-2 text-xs font-semibold text-slate-400 uppercase">Scenario Planning</p>
+                               <button
+                                 onClick={() => {
+                                   setMenuOpen(false);
+                                   onOpenScenarioPlanning();
+                                 }}
+                                 className="w-full text-left flex items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md"
+                               >
+                                 Manage Scenarios
+                               </button>
+                          </div>
+                        )}
+                        {(onLoadJsonModelClick || onExportPdfClick) && (
+                          <div className="p-1">
+                               <p className="px-3 py-2 text-xs font-semibold text-slate-400 uppercase">Utilities</p>
+                               {onLoadJsonModelClick && (
+                                 <button
+                                   onClick={() => {
+                                     setMenuOpen(false);
+                                     onLoadJsonModelClick();
+                                   }}
+                                   className="w-full text-left flex items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md"
+                                 >
+                                   Load JSON Model
+                                 </button>
+                               )}
+                               {onExportPdfClick && (
+                                 <button
+                                   onClick={() => {
+                                     setMenuOpen(false);
+                                     onExportPdfClick();
+                                   }}
+                                   className="w-full text-left flex items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md"
+                                 >
+                                   Export to PDF
+                                 </button>
+                               )}
+                          </div>
+                        )}
+                        <div className="p-1">
+                             <p className="px-3 py-2 text-xs font-semibold text-slate-400 uppercase">Workspace Data</p>
+                             <button onClick={onResetToFactoryClick} className="w-full text-left flex items-center px-3 py-2 text-sm text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/50 rounded-md">
+                                Create New Workspace
+                            </button>
+                        </div>
                         {workspaceId && (
                             <div className="p-1">
                                 <p className="px-3 py-2 text-xs font-semibold text-slate-400 uppercase">Workspace</p>
@@ -106,21 +155,6 @@ const Header: React.FC<HeaderProps> = ({
                                 )}
                             </div>
                         )}
-                        <div className="p-1">
-                             <p className="px-3 py-2 text-xs font-semibold text-slate-400 uppercase">Model Management</p>
-                            <button onClick={onImportModelClick} className="w-full text-left flex items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md">
-                                <ArrowUpTrayIcon className="w-4 h-4 mr-3" /> Import Model
-                            </button>
-                            <button onClick={onExportModelClick} className="w-full text-left flex items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md">
-                                <ArrowDownTrayIcon className="w-4 h-4 mr-3" /> Export Current Model
-                            </button>
-                        </div>
-                        <div className="p-1">
-                             <p className="px-3 py-2 text-xs font-semibold text-slate-400 uppercase">Workspace Data</p>
-                             <button onClick={onResetToFactoryClick} className="w-full text-left flex items-center px-3 py-2 text-sm text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/50 rounded-md">
-                                Create New Workspace
-                            </button>
-                        </div>
                         {onSignOut && (
                             <div className="p-1">
                                 <button onClick={onSignOut} className="w-full text-left flex items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md">

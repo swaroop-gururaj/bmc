@@ -14,9 +14,10 @@ interface InputSliderProps {
   format: 'currency' | 'percent' | 'number' | 'months' | 'people';
   formatCurrency: (value: number, options?: Intl.NumberFormatOptions) => string;
   onValueChange: (id: keyof Omit<FinancialParams, 'detailedSalaries' | 'engagements'>, value: number) => void;
+  disabled?: boolean;
 }
 
-const InputSlider: React.FC<InputSliderProps> = ({ label, id, value, min, max, step, format, formatCurrency, onValueChange }) => {
+const InputSlider: React.FC<InputSliderProps> = ({ label, id, value, min, max, step, format, formatCurrency, onValueChange, disabled }) => {
   const formatValue = (val: number) => {
     switch (format) {
       case 'currency':
@@ -47,7 +48,8 @@ const InputSlider: React.FC<InputSliderProps> = ({ label, id, value, min, max, s
         step={step}
         value={value}
         onChange={(e) => onValueChange(id, Number(e.target.value))}
-        className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+        disabled={disabled}
+        className={`w-full h-2 rounded-lg appearance-none accent-indigo-600 ${disabled ? 'bg-slate-200 dark:bg-slate-700 opacity-50 cursor-not-allowed' : 'bg-slate-200 dark:bg-slate-700 cursor-pointer'}`}
       />
     </div>
   );
@@ -60,9 +62,10 @@ interface InputNumberProps {
     onValueChange: (id: keyof Omit<FinancialParams, 'detailedSalaries' | 'engagements'>, value: number) => void;
     currency: 'USD' | 'INR';
     conversionRate: number;
+    disabled?: boolean;
 }
 
-const InputNumber: React.FC<InputNumberProps> = ({ label, id, value, onValueChange, currency, conversionRate }) => {
+const InputNumber: React.FC<InputNumberProps> = ({ label, id, value, onValueChange, currency, conversionRate, disabled }) => {
     const isINR = currency === 'INR';
     const displayValue = Math.round(isINR ? value * conversionRate : value);
     const symbol = isINR ? '₹' : '$';
@@ -85,7 +88,8 @@ const InputNumber: React.FC<InputNumberProps> = ({ label, id, value, onValueChan
                     id={id}
                     value={displayValue}
                     onChange={handleChange}
-                    className="w-full pl-6 pr-2 py-1.5 text-sm bg-slate-100 dark:bg-slate-700 rounded-md border-slate-300 dark:border-slate-600 focus:ring-indigo-500 focus:border-indigo-500"
+                    disabled={disabled}
+                    className={`w-full pl-6 pr-2 py-1.5 text-sm rounded-md border-slate-300 dark:border-slate-600 focus:ring-indigo-500 focus:border-indigo-500 ${disabled ? 'bg-slate-100 dark:bg-slate-700 opacity-60 cursor-not-allowed' : 'bg-slate-100 dark:bg-slate-700'}`}
                 />
             </div>
         </div>
@@ -143,9 +147,10 @@ interface ControlsPanelProps {
   onClearEngagementsClick: () => void;
   onViewEngagementsClick: () => void;
   startYear: number;
+  isEditMode: boolean;
 }
 
-const ControlsPanel: React.FC<ControlsPanelProps> = ({ params, panelWidth, isSticky, onParamChange, onSalariesButtonClick, currency, setCurrency, conversionRate, setConversionRate, formatCurrency, projectionData, kpiData, customerEngagements, onOpenTimelineDetailModal, onAddCustomerClick, onClearEngagementsClick, onViewEngagementsClick, startYear }) => {
+const ControlsPanel: React.FC<ControlsPanelProps> = ({ params, panelWidth, isSticky, onParamChange, onSalariesButtonClick, currency, setCurrency, conversionRate, setConversionRate, formatCurrency, projectionData, kpiData, customerEngagements, onOpenTimelineDetailModal, onAddCustomerClick, onClearEngagementsClick, onViewEngagementsClick, startYear, isEditMode }) => {
   
   const activeSalariesInfo = React.useMemo(() => {
     const activeSalaries = params.detailedSalaries.filter(s => s.hasStarted);
@@ -185,7 +190,7 @@ const ControlsPanel: React.FC<ControlsPanelProps> = ({ params, panelWidth, isSti
             {currency === 'INR' && (
                 <div className="flex items-center space-x-2">
                     <span className="text-sm">@</span>
-                    <input type="number" value={conversionRate} onChange={(e) => setConversionRate(Number(e.target.value))} className="w-16 p-1.5 text-sm bg-slate-100 dark:bg-slate-700 rounded-md border-slate-300 dark:border-slate-600 focus:ring-indigo-500 focus:border-indigo-500" />
+                    <input type="number" value={conversionRate} onChange={(e) => setConversionRate(Number(e.target.value))} className="w-16 p-1.5 text-sm rounded-md border-slate-300 dark:border-slate-600 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-100 dark:bg-slate-700" />
                 </div>
             )}
         </div>
@@ -196,7 +201,7 @@ const ControlsPanel: React.FC<ControlsPanelProps> = ({ params, panelWidth, isSti
                     <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Total Salary Cost</span>
                     <div className="flex items-center space-x-2">
                         <span className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">{formatCurrency(activeSalariesInfo.totalCost)}/yr</span>
-                        <button onClick={onSalariesButtonClick} className="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 p-1 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800" aria-label="Edit Salaries">
+                        <button onClick={onSalariesButtonClick} className="text-slate-500 dark:text-slate-400 p-1 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="Edit Salaries">
                            <PencilIcon className="w-4 h-4" />
                         </button>
                     </div>
@@ -218,11 +223,11 @@ const ControlsPanel: React.FC<ControlsPanelProps> = ({ params, panelWidth, isSti
             </div>
             
             <div className={`grid ${useWrappedLayout ? 'grid-cols-3' : 'grid-cols-5'} gap-4`}>
-                <InputNumber label="Product Design" id="annualProductDesignCost" value={params.annualProductDesignCost} onValueChange={onParamChange} currency={currency} conversionRate={conversionRate} />
-                <InputNumber label="Legal" id="annualLegalCost" value={params.annualLegalCost} onValueChange={onParamChange} currency={currency} conversionRate={conversionRate} />
-                <InputNumber label="Admin" id="annualAdminCost" value={params.annualAdminCost} onValueChange={onParamChange} currency={currency} conversionRate={conversionRate} />
-                <InputNumber label="Annual Infra" id="annualInfraCost" value={params.annualInfraCost} onValueChange={onParamChange} currency={currency} conversionRate={conversionRate} />
-                <InputNumber label="Annual Travel" id="annualTravelBudget" value={params.annualTravelBudget} onValueChange={onParamChange} currency={currency} conversionRate={conversionRate} />
+                <InputNumber label="Product Design" id="annualProductDesignCost" value={params.annualProductDesignCost} onValueChange={onParamChange} currency={currency} conversionRate={conversionRate} disabled={false} />
+                <InputNumber label="Legal" id="annualLegalCost" value={params.annualLegalCost} onValueChange={onParamChange} currency={currency} conversionRate={conversionRate} disabled={false} />
+                <InputNumber label="Admin" id="annualAdminCost" value={params.annualAdminCost} onValueChange={onParamChange} currency={currency} conversionRate={conversionRate} disabled={false} />
+                <InputNumber label="Annual Infra" id="annualInfraCost" value={params.annualInfraCost} onValueChange={onParamChange} currency={currency} conversionRate={conversionRate} disabled={false} />
+                <InputNumber label="Annual Travel" id="annualTravelBudget" value={params.annualTravelBudget} onValueChange={onParamChange} currency={currency} conversionRate={conversionRate} disabled={false} />
             </div>
 
         </Accordion>
@@ -234,13 +239,13 @@ const ControlsPanel: React.FC<ControlsPanelProps> = ({ params, panelWidth, isSti
                     <h3 className="font-semibold text-slate-800 dark:text-slate-100">Revenue & Customer Growth</h3>
                 </div>
                 <div className="flex items-center space-x-2">
-                    <button onClick={onViewEngagementsClick} className="p-1.5 text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800" aria-label="View Engagements">
+                    <button onClick={onViewEngagementsClick} className="p-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800 text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400" aria-label="View Engagements">
                         <ListBulletIcon className="w-5 h-5" />
                     </button>
-                    <button onClick={onAddCustomerClick} className="p-1.5 text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800" aria-label="Add Customer">
+                    <button onClick={onAddCustomerClick} className="p-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800 text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400" aria-label="Add Customer">
                         <PlusCircleIcon className="w-5 h-5" />
                     </button>
-                    <button onClick={onClearEngagementsClick} className="p-1.5 text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400 rounded-full focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800" aria-label="Clear Table">
+                    <button onClick={onClearEngagementsClick} className="p-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800 text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400" aria-label="Clear Table">
                         <TrashIcon className="w-5 h-5" />
                     </button>
                 </div>
